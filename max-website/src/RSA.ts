@@ -65,9 +65,9 @@ function checkPrime(n: bigint): boolean{
 }
 
 export function randomPrime(): bigint{
-    let n = randomBigInt(8);
+    let n = randomBigInt(64);
     while (!checkPrime(n) || n <= 65537) {
-        n = randomBigInt(8);
+        n = randomBigInt(64);
     }
     return n;
 }
@@ -110,11 +110,11 @@ function numberToMessage(num: bigint): string {
 
 export function encrypt(message: string, e: bigint, n: bigint): bigint{
     const m = messageToNumber(message);
-    return (m**e) % n;
+    return modPow(m, e, n);
 }
 
-export function decrypt(cyphertext: bigint, d: bigint, n: bigint): string{
-    const m = (cyphertext ** d) % n;
+export function decrypt(ciphertext: bigint, d: bigint, n: bigint): string{
+    const m = modPow(ciphertext, d, n);
     return numberToMessage(m);
 }
 

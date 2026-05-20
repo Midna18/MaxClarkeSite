@@ -182,3 +182,11 @@
     border-right-color: var(--border);
   }
 }
+
+.key-display {
+  word-break: break-all;
+}
+
+.prime-display {
+  word-break: break-all;
+}

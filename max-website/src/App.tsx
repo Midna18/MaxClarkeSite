@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { randomPrime, generateKeys, encrypt, decrypt } from "./RSA.tsx";
+import { randomPrime, generateKeys, encrypt, decrypt } from "./RSA.ts";
 import './App.css'
 
 function App() {
@@ -44,9 +44,10 @@ function App() {
   const handleDecrypt = () => {
       try {
           const dBig = BigInt(inputD);
-          const nBig = BigInt(inputND);
-          const decrypted = decrypt(BigInt(ciphertext), dBig, nBig);
-          setOutputMessage(decrypted.toString());
+          const nBig = BigInt(inputND)
+          const cipherBig = BigInt(ciphertext);
+          const decrypted = decrypt(cipherBig, dBig, nBig);
+          setOutputMessage(decrypted);
       } catch (error) {
           alert("Please enter valid numeric BigInt values for d, n, and cipher text.");
       }
@@ -62,7 +63,6 @@ function App() {
         </button>
 
         <div className="result-container">
-          <h3>Generated Primes:</h3>
           <p className="prime-display">
             {/* BigInts can be rendered directly in JSX as text, but we handle the null state first */}
             Prime 1: {prime1 !== 0n ? prime1.toString() : ""}
@@ -87,15 +87,21 @@ function App() {
                   </h3>
                   <div>
                       <label htmlFor="e">e: </label>
-                      <input type="text" id="e" name="e"></input>
+                      <input type="text" id="e" name="e" value={inputE} onChange={(e) => {setInputE(e.target.value)}}></input>
                   </div>
                   <div>
                       <label htmlFor="ne">n: </label>
-                      <input type="text" id="ne" name="ne"></input>
+                      <input type="text" id="ne" name="ne" value={inputNE} onChange={(e) => {setInputNE(e.target.value)}}></input>
                   </div>
                   <br/>
                   <p>Message</p>
-                  <input type="text" id="message" name="message"></input>
+                  <input type="text" id="message" name="message" value={message} onChange={(e) => {setMessage(e.target.value)}}></input>
+                  <br/>
+                  <button onClick={handleEncrypt}>Encrypt Message</button>
+                  <br/>
+                  <p className="key-display">
+                      {outputCipher}
+                  </p>
               </div>
               <div style={{ flex: 1, justifyContent: 'center' }}>
                   <h3>
@@ -103,15 +109,21 @@ function App() {
                   </h3>
                   <div>
                       <label htmlFor="d">d: </label>
-                      <input type="text" id="d" name="d"></input>
+                      <input type="text" id="d" name="d" value={inputD} onChange={(e) => {setInputD(e.target.value)}}></input>
                   </div>
                   <div>
                       <label htmlFor="nd">n: </label>
-                      <input type="text" id="nd" name="nd"></input>
+                      <input type="text" id="nd" name="nd" value={inputND} onChange={(e) => {setInputND(e.target.value)}}></input>
                   </div>
                   <br/>
-                  <p>Cypher Text</p>
-                  <input type="text" id="message" name="message"></input>
+                  <p>Cipher Text</p>
+                  <input type="text" id="cipherText" name="cipherText" value={ciphertext} onChange={(e) => {setCiphertext(e.target.value)}}></input>
+                  <br/>
+                  <button onClick={handleDecrypt}>Decrypt Cipher</button>
+                  <br/>
+                  <p className="key-display">
+                      {outputMessage}
+                  </p>
               </div>
           </div>
       </div>
