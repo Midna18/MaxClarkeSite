@@ -1,4 +1,4 @@
-const millerRabinIterations = 5;
+const millerRabinIterations = 10;
 
 //gives an entropy-randomized bigint bytes long
 function randomBigInt(bytes: number): bigint {
@@ -64,10 +64,57 @@ function checkPrime(n: bigint): boolean{
     return true;
 }
 
-function generateKeys(p: bigint, q: bigint): {e: bigint, n: bigint, d: bigint} {
+export function randomPrime(): bigint{
+    let n = randomBigInt(8);
+    while (!checkPrime(n) || n <= 65537) {
+        n = randomBigInt(8);
+    }
+    return n;
+}
+
+function modInverse(e: bigint, wn: bigint): bigint{
+    let old_r = wn;
+    let r = e;
+    let old_s = 0n;
+    let s = 1n;
+    while (r !== 0n){
+        const q = old_r / r;
+        [old_r, r] = [r, old_r - q * r];
+        [old_s, s] = [s, old_s - q * s];
+    }
+    return ((old_s % wn) + wn) % wn;
+}
+
+export function generateKeys(p: bigint, q: bigint): {e: bigint, n: bigint, d: bigint} {
     const n = p * q;
     const wn = (p - 1n) * (q - 1n);
     const e = 65537n;
+    const d = modInverse(e, wn);
 
-    return {e, n, d: 1n}
+    return {e, n, d}
 }
+
+function messageToNumber(message: string): bigint {
+    const bytes = new TextEncoder().encode(message); // UTF-8 bytes as Uint8Array
+    const hex = Array.from(bytes)
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    return BigInt('0x' + hex);
+}
+
+function numberToMessage(num: bigint): string {
+    const hex = num.toString(16).padStart(2, '0');
+    const bytes = new Uint8Array(hex.match(/.{1,2}/g)!.map(b => parseInt(b, 16)));
+    return new TextDecoder().decode(bytes);
+}
+
+export function encrypt(message: string, e: bigint, n: bigint): bigint{
+    const m = messageToNumber(message);
+    return (m**e) % n;
+}
+
+export function decrypt(cyphertext: bigint, d: bigint, n: bigint): string{
+    const m = (cyphertext ** d) % n;
+    return numberToMessage(m);
+}
+
