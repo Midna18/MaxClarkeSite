@@ -1,4 +1,5 @@
 const millerRabinIterations = 10;
+const encrypt_const = 65537;
 
 //gives an entropy-randomized bigint bytes long
 function randomBigInt(bytes: number): bigint {
@@ -66,7 +67,7 @@ function checkPrime(n: bigint): boolean{
 
 export function randomPrime(): bigint{
     let n = randomBigInt(64);
-    while (!checkPrime(n) || n <= 65537) {
+    while (!checkPrime(n) || n <= encrypt_const) {
         n = randomBigInt(64);
     }
     return n;

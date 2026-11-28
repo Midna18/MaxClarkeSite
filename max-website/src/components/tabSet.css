@@ -1,0 +1,49 @@
+.tabbed-widget {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tabbed-widget-bar {
+    display: flex;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    gap: 0;
+    padding: 6px 6px 0;
+    flex-wrap: wrap;
+}
+
+.tabbed-widget-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    color: var(--text-soft);
+    flex: 1;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 16px;
+    position: relative;
+    transition: color 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+    bottom: -1px;
+}
+
+.tabbed-widget-btn:hover:not(.active) {
+    color: var(--text);
+    background: var(--surface-3);
+}
+
+.tabbed-widget-btn.active {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.tabbed-widget-content {
+    background: var(--surface);
+    padding: 20px;
+}
