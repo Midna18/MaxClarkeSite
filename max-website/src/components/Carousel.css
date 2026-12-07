@@ -1,0 +1,17 @@
+.carousel {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.carousel__track {
+    display: flex;
+}
+
+.carousel__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    width: 100%;
+    object-fit: cover;
+}

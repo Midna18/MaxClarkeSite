@@ -9,17 +9,8 @@ import {
 import { RSAPage } from "./RSApage.tsx";
 import { ECDHPage } from "./ECCpage.tsx"
 import { DoubleTrouble } from "./doubleTrouble.tsx";
+import { Home } from "./home.tsx";
 
-// ─── Pages ────────────────────────────────────────────────────────────────────
-
-function Home() {
-    return (
-        <main style={styles.page}>
-            <h1 style={styles.heading}>Home</h1>
-            <p style={styles.body}>Welcome to the app. Edit this page in the <code>Home()</code> component inside App.tsx.</p>
-        </main>
-    );
-}
 
 // ─── Nav ──────────────────────────────────────────────────────────────────────
 

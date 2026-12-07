@@ -5,14 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5c2cdbf0-ad2e-4fb3-b282-91cae12fceda" name="Changes" comment="build?">
-      <change beforePath="$PROJECT_DIR$/../assets/index-Bs85AtBT.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../assets/index-COEbtySv.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../assets/index-CSEl07Ub.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../assets/index-DyvzdEbV.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../assets/index-d_UOCRZE.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../max-website/public/Max Clarke Resume Nov26_page-0001.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../max-website/public/homeImages/bananagrams.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../max-website/public/homeImages/caldera.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../max-website/public/homeImages/midna.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../max-website/src/components/Carousel.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../max-website/src/components/Carousel.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../max-website/src/home.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../max-website/dist/assets/index-kS5rKY62.css" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/../max-website/dist/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/dist/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../max-website/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../max-website/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../max-website/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../max-website/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -87,6 +92,8 @@
       <recent name="C:\Users\reflu\WebstormProjects\MaxClarkeSite\max-website\src\assets\DoubleTrouble" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\reflu\WebstormProjects\MaxClarkeSite\max-website\public" />
+      <recent name="C:\Users\reflu\WebstormProjects\MaxClarkeSite\max-website\public\homeImages" />
       <recent name="C:\Users\reflu\WebstormProjects\MaxClarkeSite\max-website\src\assets\DoubleTrouble" />
       <recent name="C:\Users\reflu\WebstormProjects\MaxClarkeSite\max-website\src" />
     </key>
@@ -146,7 +153,7 @@
       <workItem from="1795378304416" duration="683000" />
       <workItem from="1795897347410" duration="13866000" />
       <workItem from="1796520072937" duration="2422000" />
-      <workItem from="1796601136592" duration="12825000" />
+      <workItem from="1796601136592" duration="20863000" />
     </task>
     <task id="LOCAL-00001" summary="large update">
       <option name="closed" value="true" />
