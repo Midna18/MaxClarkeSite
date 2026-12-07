@@ -15,10 +15,10 @@ import { Home } from "./home.tsx";
 // ─── Nav ──────────────────────────────────────────────────────────────────────
 
 const NAV_LINKS = [
-    { to: "/",         label: "Home"     },
-    { to: "/RSA",      label: "RSA"},
-    { to: "/ECDH",      label: "ECDH"},
-    { to: "/doubleTrouble",      label: "DT"},
+    { to: "/MaxClarkeSite/",         label: "Home"     },
+    { to: "/MaxClarkeSite/RSA",      label: "RSA"},
+    { to: "/MaxClarkeSite/ECDH",      label: "ECDH"},
+    { to: "/MaxClarkeSite/doubleTrouble",      label: "DT"},
 ];
 
 function TopNav() {
@@ -88,10 +88,10 @@ export default function App() {
             <div style={styles.root}>
                 <TopNav />
                 <Routes>
-                    <Route path="/"         element={<Home />}     />
-                    <Route path="/RSA" element={<RSAPage />} />
-                    <Route path="/ECDH" element={<ECDHPage />} />
-                    <Route path="/doubleTrouble" element={<DoubleTrouble />} />
+                    <Route path="/MaxClarkeSite/"         element={<Home />}     />
+                    <Route path="/MaxClarkeSite/RSA" element={<RSAPage />} />
+                    <Route path="/MaxClarkeSite/ECDH" element={<ECDHPage />} />
+                    <Route path="/MaxClarkeSite/doubleTrouble" element={<DoubleTrouble />} />
                 </Routes>
             </div>
         </Router>
