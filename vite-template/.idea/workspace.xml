@@ -5,11 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5c2cdbf0-ad2e-4fb3-b282-91cae12fceda" name="Changes" comment="build?">
-      <change afterPath="$PROJECT_DIR$/../coi-serviceworker.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../assets/index-Bs85AtBT.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../assets/index-COEbtySv.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../assets/index-CSEl07Ub.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../assets/index-DyvzdEbV.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../assets/index-d_UOCRZE.js" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/../index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../max-website/dist/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/dist/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../max-website/src/doubleTrouble.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/src/doubleTrouble.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../max-website/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -143,7 +146,7 @@
       <workItem from="1795378304416" duration="683000" />
       <workItem from="1795897347410" duration="13866000" />
       <workItem from="1796520072937" duration="2422000" />
-      <workItem from="1796601136592" duration="12467000" />
+      <workItem from="1796601136592" duration="12825000" />
     </task>
     <task id="LOCAL-00001" summary="large update">
       <option name="closed" value="true" />
