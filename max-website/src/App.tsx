@@ -8,7 +8,7 @@ import {
 
 import { RSAPage } from "./RSApage.tsx";
 import { ECDHPage } from "./ECCpage.tsx"
-//import doubleTrouble from "./doubleTrouble.tsx";
+import { DoubleTrouble } from "./doubleTrouble.tsx";
 
 // ─── Pages ────────────────────────────────────────────────────────────────────
 
@@ -21,20 +21,10 @@ function Home() {
     );
 }
 
-function About() {
-    return (
-        <main style={styles.page}>
-            <h1 style={styles.heading}>About</h1>
-            <p style={styles.body}>Tell people what this app is about.</p>
-        </main>
-    );
-}
-
 // ─── Nav ──────────────────────────────────────────────────────────────────────
 
 const NAV_LINKS = [
     { to: "/",         label: "Home"     },
-    { to: "/about",    label: "About"    },
     { to: "/RSA",      label: "RSA"},
     { to: "/ECDH",      label: "ECDH"},
     { to: "/doubleTrouble",      label: "DT"},
@@ -108,10 +98,9 @@ export default function App() {
                 <TopNav />
                 <Routes>
                     <Route path="/"         element={<Home />}     />
-                    <Route path="/about"    element={<About />}    />
                     <Route path="/RSA" element={<RSAPage />} />
                     <Route path="/ECDH" element={<ECDHPage />} />
-                    <Route path="/doubleTrouble" element={<doubleTrouble />} />
+                    <Route path="/doubleTrouble" element={<DoubleTrouble />} />
                 </Routes>
             </div>
         </Router>

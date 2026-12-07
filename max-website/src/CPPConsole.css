@@ -1,0 +1,9 @@
+runno-wasi {
+    --runno-terminal-height: 500px;
+    --runno-run-terminal-height: 500px;
+    --runno-terminal-min-height: 500px;
+}
+
+.runno-container {
+    height: 500px;
+}

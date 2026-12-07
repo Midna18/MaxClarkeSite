@@ -7,6 +7,8 @@ import {
     P256, generateKeys, sharedSecret, randomBigInt, messageToNumber, numberToMessage, type Point,
 } from './ECC';
 import './ECDHKeyring.css';
+import TabbedWidget from "./components/tabSet.tsx";
+import CodeDisplay from "./components/codeDisplay.tsx";
 
 
 type Card = {
@@ -442,7 +444,212 @@ export function ECDHPage() {
                         </div>
                     )}
                 </div>
+                <br/>
+                <TabbedWidget tabs={[
+                    { label: 'Description', content:
+                            <div>
+                                <p>
+                                    Elliptic Curve Diffie-Hellman is a simple application of Elliptic Curve encryption.
+                                    ECDH is a key exchange or key agreement protocol, which means that rather than
+                                    directly encrypting a message it allows two key holders to find a shared secret
+                                    number that can only be found with one of their private keys which can then be used
+                                    as a key for a symmetric encryption algorithm like AES. Elliptic curve
+                                    encryption leverages the trapdoor found in scalar point multiplication on an
+                                    elliptic curve. It's easy to multiply a point by a scalar, but difficult to find the
+                                    scalar that multiplies one point to another. <br/> <br/> The ECDH protocol is as
+                                    follows:
+                                </p>
+                                <ol>
+                                    <li>
+                                        <p>
+                                            Select an elliptic curve and generator point. The NSA publishes good options
+                                            for this, In this example I'm using P-256. This information is public.
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>
+                                            For each key pair, choose a random large integer. This is the private key
+                                            for each key pair.
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>
+                                            Use elliptic curve scalar multiplication to multiply the generator point by
+                                            the chosen large integer to get a new point on the elliptic curve. This new
+                                            point is the public key for the keypair.
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>
+                                            Elliptic curve scalar multiplication is kind of complicated. The naive way
+                                            to compute it would be to repeatedly add the point to itself using elliptic
+                                            curve point addition, but that would be computationally infeasible for the
+                                            size of numbers we are using. Instead, there are a number of faster
+                                            algorithms that can be used. The one I opted for was point doubling which
+                                            approaches the product exponentially by doubling the point on each bit of
+                                            the private key and only adding if the bit is a 1.
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>
+                                            To accomplish this point doubling, we still have to use elliptic curve point
+                                            addition. This is where most of the complexity is. Geometrically, this
+                                            'addition' draws a line between the two points we are adding (since there's
+                                            only one point for doubling, we use the tangent line at the curve) and the result
+                                            is the third intersection this line has with the elliptic curve but flipped
+                                            over the x axis. This ensures the operation is closed and associative which
+                                            is necessary to be generically applicable for cryptography.
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>
+                                            Now that you have both the private and public keys generated, all that's
+                                            left is to find the shared secret between two key pairs. To do this, simply
+                                            use scalar multiplication to multiply the other party's public key (a point
+                                            on the elliptic curve) by your private key (a scalar). This is
+                                            mathematically equivalent to the other party multiplying your public key by
+                                            their private key and will result in the same final point. <br/> <br/>This
+                                            works because scalar multiplication is associative. If our initial generator
+                                            point is G, your private key is n, and their private key is m, then your
+                                            public key is n * G, theirs is m * G, and the shared secret is n * m * G =
+                                            m * n * G.
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>
+                                            Now that you have a shared secret, you can agree to interpret the shared
+                                            point as a key (I just used the x coordinate, but for maximum efficiency and security I
+                                            would use both coordinates) for a symmetric encryption algorithm like AES.
+                                            I did not personally implement AES for this project, I just used digital XOR since
+                                            it's easy, but you can imagine AES as just randomly shuffling the bits of the
+                                            message according to each bit of the key.
+                                        </p>
+                                    </li>
+                                </ol>
+                            </div>},
+                    { label: 'Code', content:
+                            <div>
+                                <p>
+                                    The first important task is to define the elliptic curve, generator point, and
+                                    modulus as well as a point struct to make things easier:
+                                </p>
+                                <CodeDisplay code={
+                                    'export const P256 = {\n'+
+                                    '   // the prime field modulus\n'+
+                                    '   p: 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFn,\n\n'+
+
+                                    '   // curve coefficients for y² = x³ + ax + b\n'+
+                                    '   a: 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFCn,\n'+
+                                    '   b: 0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604Bn,\n\n'+
+
+                                    '   // generator point G\n'+
+                                    '   Gx: 0x6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296n,\n'+
+                                    '   Gy: 0x4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5n,\n\n'+
+
+                                    '   // order of G (number of points on the curve)\n'+
+                                    '   n: 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551n,\n'+
+                                    '};\n'+
+                                    'export type Point = {x: bigint, y: bigint} | null;\n' +
+                                    '\n' +
+                                    'export const G: Point = {x: P256.Gx, y: P256.Gy};'
+
+                                } language='ts'/>
+                                <p>
+                                    Then some helper functions that we'll use for generating the private key and for
+                                    modular arithmetic all throughout:
+                                </p>
+                                <CodeDisplay code={'export function modInverse(e: bigint, wn: bigint): bigint{\n' +
+                                    '    let old_r = wn;\n' +
+                                    '    let r = e;\n' +
+                                    '    let old_s = 0n;\n' +
+                                    '    let s = 1n;\n' +
+                                    '    while (r !== 0n){\n' +
+                                    '        const q = old_r / r;\n' +
+                                    '        [old_r, r] = [r, old_r - q * r];\n' +
+                                    '        [old_s, s] = [s, old_s - q * s];\n' +
+                                    '    }\n' +
+                                    '    return ((old_s % wn) + wn) % wn;\n' +
+                                    '}\n' +
+                                    '\n' +
+                                    'export function randomBigInt(bytes: number): bigint {\n' +
+                                    '    const buffer = new Uint8Array(Math.floor(bytes));\n' +
+                                    '    crypto.getRandomValues(buffer);\n' +
+                                    '\n' +
+                                    '    const hex = Array.from(buffer) // byte array to hex string instead of looping\n' +
+                                    '        .map(b => b.toString(16).padStart(2, \'0\'))\n' +
+                                    '        .join(\'\');\n' +
+                                    '\n' +
+                                    '    return BigInt(\'0x\' + hex);\n' +
+                                    '}'} language='ts'/>
+                                <p>
+                                    Elliptic curve point addition with a catch for point doubling since normally lambda
+                                    (the slope of the two points) would be 0/0 and break, so instead we use the slope of
+                                    the tangent at the point we are doubling:
+                                </p>
+                                <CodeDisplay code={'export function pointAdd(P: Point, Q: Point): Point{\n' +
+                                    '    if (P === null) return Q;\n' +
+                                    '    if (Q === null) return P;\n' +
+                                    '\n' +
+                                    '    if (P.x === Q.x && P.y !== Q.y) return null;\n' +
+                                    '\n' +
+                                    '    let lambda: bigint;\n' +
+                                    '    if (P.x === Q.x && P.y === Q.y) {\n' +
+                                    '        //Point doubling\n' +
+                                    '        const num = (3n * P.x ** 2n + P256.a) % P256.p;\n' +
+                                    '        const den = modInverse(2n * P.y % P256.p, P256.p);\n' +
+                                    '        lambda = num * den % P256.p;\n' +
+                                    '    }else{\n' +
+                                    '        //Standard point addition\n' +
+                                    '        const num = (Q.y - P.y + P256.p) % P256.p;\n' +
+                                    '        const den = modInverse((Q.x - P.x + P256.p) % P256.p, P256.p);\n' +
+                                    '        lambda = num * den % P256.p;\n' +
+                                    '    }\n' +
+                                    '\n' +
+                                    '    const x3 = (lambda ** 2n - P.x - Q.x + 2n * P256.p) % P256.p;\n' +
+                                    '    const y3 = (lambda * (P.x - x3 + P256.p) % P256.p - P.y + P256.p) % P256.p;\n' +
+                                    '\n' +
+                                    '    return { x: x3, y: y3 };\n' +
+                                    '}'} language='ts'/>
+                                <p>
+                                    Then scalar multiplication using pointwise addition:
+                                </p>
+                                <CodeDisplay code={'export function scalarMult(k: bigint, P: Point): Point{\n' +
+                                    '    let result: Point = null;\n' +
+                                    '    let addend = P; //current power of 2 multiple of P. 2^0 * P = P\n' +
+                                    '\n' +
+                                    '    while (k > 0n) {\n' +
+                                    '        if (k & 1n) result = pointAdd(result, addend); // if the leading bit is a 1 add the accumulator\n' +
+                                    '        addend = pointAdd(addend, addend);  // double every cycle\n' +
+                                    '        k >>= 1n; //bit shift to continue to the next cycle\n' +
+                                    '    }\n' +
+                                    '    return result;\n' +
+                                    '}'} language='ts'/>
+                                <p>
+                                    Key generation:
+                                </p>
+                                <CodeDisplay code={'export function generateKeys(k: bigint): {PU: Point, PR: bigint} {\n' +
+                                    '    const PU = scalarMult(k, G);\n' +
+                                    '    const PR = k;\n' +
+                                    '\n' +
+                                    '    return {PU, PR}\n' +
+                                    '}'} language='ts'/>
+                                <p>
+                                    And finally deriving a shared secret between two key holders:
+                                </p>
+                                <CodeDisplay code={'export function sharedSecret(PU: Point, PR: bigint): bigint { //gives a private bigint between the owners of PU and PR\n' +
+                                    '    const p = scalarMult(PR, PU);\n' +
+                                    '    if (p === null) {\n' +
+                                    '        return 0n;\n' +
+                                    '    }\n' +
+                                    '    return p.x;\n' +
+                                    '}'} language='ts'/>
+
+
+                            </div>}
+                ]}/>
             </div>
+
+
         </div>
     );
 }
