@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5c2cdbf0-ad2e-4fb3-b282-91cae12fceda" name="Changes" comment="build?">
-      <change beforePath="$PROJECT_DIR$/../max-website/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../max-website/vite.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="5c2cdbf0-ad2e-4fb3-b282-91cae12fceda" name="Changes" comment="build?" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -139,7 +136,7 @@
       <workItem from="1795378304416" duration="683000" />
       <workItem from="1795897347410" duration="13866000" />
       <workItem from="1796520072937" duration="2422000" />
-      <workItem from="1796601136592" duration="10552000" />
+      <workItem from="1796601136592" duration="11217000" />
     </task>
     <task id="LOCAL-00001" summary="large update">
       <option name="closed" value="true" />

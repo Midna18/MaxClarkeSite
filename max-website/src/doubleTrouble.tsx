@@ -4,7 +4,7 @@ import './CPPConsole.css';
 import CodeDisplay from "./components/codeDisplay.tsx";
 import TabbedWidget from "./components/tabSet.tsx";
 
-export function CppConsole({ src = "public/doubleTrouble.wasm" }) {
+export function CppConsole({ src = "/doubleTrouble.wasm" }) {
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
